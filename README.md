@@ -9,6 +9,7 @@ Originally developed by **Richard “Uncle Brick” Tester**, OmniTemplate evolv
 - [Features](#features)
 - [Getting started](#getting-started)
 - [Project structure](#project-structure)
+- [Application architecture — MDI and SDI](#application-architecture--mdi-and-sdi)
 - [Dependencies](#dependencies)
   - [Customizing Maven dependencies](#customizing-maven-dependencies)
 - [Theme management](#theme-management)
@@ -119,6 +120,23 @@ OmniTemplate/
 | `WizardConstants` | Wizard-related constants |
 
 Add new constants classes as responsibilities emerge; do not turn one class into an unrelated collection of every setting.
+
+## Application architecture — MDI and SDI
+
+OmniTemplate is designed primarily as a **Multiple Document Interface (MDI)** application. Its main Swing `JFrame` contains a `JDesktopPane` in the center of the layout, with a menu bar and status bar surrounding the workspace.
+
+### Multiple Document Interface (MDI)
+
+- Use `JInternalFrame` instances inside the existing `JDesktopPane` to display multiple documents, tools or independent views within one main application window.
+- Add application-specific internal frames under the `gui/frames/` package and reusable panels under `gui/panels/`.
+- Internal frames can be configured for resizing, moving, minimizing, maximizing and closing independently.
+- The desktop workspace is intentionally empty so developers can define their own document types and window-management behavior.
+
+### Single Document Interface (SDI)
+
+Developers who prefer an SDI-style application can restrict the existing workspace to a single active document or view. For a conventional SDI implementation, replace the central `JDesktopPane` with a `JPanel` or another suitable Swing container and adapt any desktop-specific theme-refresh logic accordingly.
+
+The main frame, menu bar, status bar, theme management, constants and resource helpers can be retained. SDI is an optional adaptation, not a separate mode implemented by the supplied template.
 
 ## Dependencies
 
@@ -305,7 +323,7 @@ This pattern is not mandatory. Applications may use JSON as their primary docume
 
 ## Testing
 
-The original developer reported successful launch and theme switching in v0.2. The following is a suggested regression checklist for subsequent changes:
+The original developer verified v0.6 in IntelliJ, including application launch, all five theme selections, restoration of the original dark appearance, Help → About, File → Exit and the window close button. The following is a suggested regression checklist for subsequent changes:
 
 - [ ] Build with JDK 25 and Maven.
 - [ ] Launch and verify the window title, empty workspace and Ready status.
@@ -348,3 +366,4 @@ The recommended coding standards above are not additional licensing restrictions
 | v0.4 | 2026-12-14 | Fixed workspace background switching; author verified all five theme selections. |
 | v0.5 | 2026-12-14 | Added GPL license, attribution, dependency licensing inventory and cumulative revision history. No functional code changes. |
 | v0.6 | 2026-12-14 | Added Maven dependency customization, removal, reload and verification guidance. Documentation only. |
+| v0.6 (README update) | 2026-12-14 | Expanded MDI architecture documentation, added SDI adaptation guidance and updated the table of contents and manual verification record. Documentation only. |
